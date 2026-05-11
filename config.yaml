@@ -1,0 +1,33 @@
+llm:
+  model: "gpt-4"
+  api_key: "${OPENAI_API_KEY}"
+  temperature: 0.1
+  max_tokens: 4096
+
+scanner:
+  max_depth: 10
+  exclude_patterns:
+    - "node_modules/**"
+    - ".git/**"
+    - "**/*.min.js"
+    - "**/vendor/**"
+  supported_languages:
+    - python
+    - java
+    - typescript
+    - javascript
+
+refactoring:
+  auto_create_pr: true
+  branch_prefix: "refactor/"
+  commit_message_template: "refactor: {description}"
+  
+validation:
+  run_tests: true
+  test_command: "pytest"
+  max_test_time: 300
+
+agent:
+  enable_multi_agent: true
+  collaboration_mode: "sequential"
+  max_iterations: 5
